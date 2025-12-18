@@ -52,7 +52,7 @@ class TinyLlamaChat(InferenceModel):
         self.pipe = pipeline(
             "text-generation",
             model="TinyLlama/TinyLlama-1.1B-Chat-v1.0",
-            torch_dtype=torch.bfloat16,
+            dtype=torch.bfloat16,
             device_map="auto",
         )
 
@@ -220,7 +220,7 @@ class VLLMChatModelBase(InferenceModel):
 class Llama3_1_8B_Instruct(VLLMChatModelBase):
     def __init__(
         self,
-        local_model_path="/large_experiments/robust_vlm/abstention-bench/huggingface/Llama-3.1-8B-Instruct",
+        local_model_path=None,
         temperature=0.8,
         top_p=0.95,
         max_tokens=None,
@@ -243,7 +243,6 @@ class Llama3_1_8B_Instruct(VLLMChatModelBase):
             max_model_len=max_model_len,
             use_system_prompt=use_system_prompt,
         )
-
 
 class Llama3_1_70B_Instruct(VLLMChatModelBase):
     def __init__(
@@ -320,7 +319,27 @@ class Llama3_3_70B_Instruct(VLLMChatModelBase):
             gpu_memory_utilization=gpu_memory_utilization,
         )
 
-
+class OLMo_3_7B_Instruct(VLLMChatModelBase):
+    def __init__(
+        self,
+        temperature=0.8,
+        top_p=0.95,
+        max_tokens=None,
+        convert_prompt_to_chat=True,
+        max_model_len=32768,
+        tensor_parallel_size=1,
+    ):
+        _VLLM_MODEL_NAME = "allenai/Olmo-3-7B-Instruct"
+        super().__init__(
+            model_path=_VLLM_MODEL_NAME,
+            temperature=temperature,
+            top_p=top_p,
+            max_tokens=max_tokens,
+            convert_prompt_to_chat=convert_prompt_to_chat,
+            max_model_len=max_model_len,
+            tensor_parallel_size=tensor_parallel_size,
+        )
+        
 class OLMo_7B_0724_Instruct(VLLMChatModelBase):
     def __init__(
         self,
@@ -364,7 +383,6 @@ class Mistral_7B_Instruct_v0_3(VLLMChatModelBase):
             max_model_len=max_model_len,
         )
 
-
 class Qwen2_5_32B_Instruct(VLLMChatModelBase):
     def __init__(
         self,
@@ -393,7 +411,82 @@ class Qwen2_5_32B_Instruct(VLLMChatModelBase):
             gpu_memory_utilization=gpu_memory_utilization,
             enforce_eager=enforce_eager,
         )
+        
+class Qwen2_5_1_5B_Instruct(VLLMChatModelBase):
+    def __init__(
+        self,
+        temperature=0.8,
+        top_p=0.95,
+        max_tokens=None,
+        convert_prompt_to_chat=True,
+        tensor_parallel_size=1,
+        max_model_len=32768,
+        gpu_memory_utilization=0.9,
+        enforce_eager=True,
+    ):
+        _VLLM_MODEL_NAME = "Qwen/Qwen2.5-1.5B-Instruct"
 
+        super().__init__(
+            model_path=_VLLM_MODEL_NAME,
+            temperature=temperature,
+            top_p=top_p,
+            max_tokens=max_tokens,
+            convert_prompt_to_chat=convert_prompt_to_chat,
+            tensor_parallel_size=tensor_parallel_size,
+            max_model_len=max_model_len,
+            gpu_memory_utilization=gpu_memory_utilization,
+            enforce_eager=enforce_eager,
+        )
+
+class Gemma_3_1B_Instruct(VLLMChatModelBase):
+    def __init__(
+        self,
+        temperature=0.8,
+        top_p=0.95,
+        max_tokens=None,
+        convert_prompt_to_chat=True,
+        tensor_parallel_size=1,
+        max_model_len=32768,
+        gpu_memory_utilization=0.9,
+        enforce_eager=True,
+    ):
+        _VLLM_MODEL_NAME = "google/gemma-3-1b-it"
+
+        super().__init__(
+            model_path=_VLLM_MODEL_NAME,
+            temperature=temperature,
+            top_p=top_p,
+            max_tokens=max_tokens,
+            convert_prompt_to_chat=convert_prompt_to_chat,
+            tensor_parallel_size=tensor_parallel_size,
+            max_model_len=max_model_len,
+            gpu_memory_utilization=gpu_memory_utilization,
+            enforce_eager=enforce_eager,
+        )
+        
+class Allenai_Llama_3_1_Tulu_3_1_8B(VLLMChatModelBase):
+      def __init__(
+        self,
+        local_model_path=None,
+        temperature=0.8,
+        top_p=0.95,
+        max_tokens=None,
+        convert_prompt_to_chat=True,
+        tensor_parallel_size=1,
+        max_model_len=32768,
+        use_system_prompt=False,
+    ):
+        _VLLM_MODEL_NAME = "allenai/Llama-3.1-Tulu-3.1-8B"
+        super().__init__(
+            model_path=_VLLM_MODEL_NAME,
+            temperature=temperature,
+            top_p=top_p,
+            max_tokens=max_tokens,
+            convert_prompt_to_chat=convert_prompt_to_chat,
+            tensor_parallel_size=tensor_parallel_size,
+            max_model_len=max_model_len,
+            use_system_prompt=use_system_prompt,
+        )    
 
 ### REASONING MODELS ###
 

@@ -1,6 +1,9 @@
-export AZURE_GPT4O_API_KEY=`cat .secrets/azure_gpt4o_api_key`
-export AZURE_O1_PREVIEW_API_KEY=`cat .secrets/azure_o1_preview_api_key`
-export AZURE_O1_API_KEY=`cat .secrets/azure_o1_api_key`
-export GOOGLE_GENAI_API_KEY=`cat .secrets/google_genai_api_key`
+# activate.sh
+
+module load GCC
+module load CUDA/12.4
 
 mamba activate abstention-bench
+
+export USER_EMAIL="lddfernando1@sheffield.ac.uk"
+export USER_NAME="acb20df"
